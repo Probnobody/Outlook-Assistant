@@ -1,23 +1,21 @@
-# Outlook Assistant for work
+# Freight desk · Outlook Assistant
 
-**Freight forwarding** · [Start with the PowerBroker and Truckstop workflow](FREIGHT.md) for shipment alerts, customer updates and shift handoffs.
+**[Download the practice ledger](https://github.com/Probnobody/Outlook-Assistant/archive/refs/heads/main.zip)** · Extract the ZIP and double-click **Desk.html**. It runs locally with six sample actions. Use fictional data only. Live mail, alerts and dispatch connections require setup on the work computer.
 
-A setup guide for a new computer and a fresh ChatGPT or Claude account. **Nothing runs when you open this page.** You can read it without signing in to GitHub. It contains no mailbox data or credentials.
-
-## Start here on the new computer
-
-Open your employer-approved AI workspace. Copy this message into a new chat.
+## Paste this into a desktop AI or a VS Code agent
 
 ```text
-Help me set up my Outlook work assistant. Read all three public files first.
-https://raw.githubusercontent.com/Probnobody/Outlook-Assistant/main/README.md
-https://raw.githubusercontent.com/Probnobody/Outlook-Assistant/main/SETUP.md
-https://raw.githubusercontent.com/Probnobody/Outlook-Assistant/main/FREIGHT.md
-
-I work in freight forwarding and use PowerBroker and Truckstop. Help me track each load, missed appointments, promised updates and open paperwork. Keep freight systems read-only. I'm new to this. Guide me one screen at a time. Start by confirming Microsoft 365 hosting, whether this is my own or a shared mailbox, and which tools my employer allows. Don't ask for my password or codes. Use fictitious examples until access is approved. Start with one test folder. I want important mail and problems brought to my attention, deadlines summarized, replies drafted for my review, and unfinished work tracked. I send all replies myself. Never send invitations. Check with me before enabling recurring access, real alerts, task writes or calendar changes. Show what actually passed and what still needs setup. Give me a short private progress note for the next session.
+Set up my freight desk from https://github.com/Probnobody/Outlook-Assistant
+Read START.md first and follow it. Open the practice ledger and test it. Then walk me through the Microsoft 365 pilot one screen at a time. Use my work Outlook, PowerBroker and Truckstop context. Keep freight systems read-only and replies draft-only. Use existing licenses first. No paid API or unattended work access without my approval. Tell me what actually works.
 ```
 
-If the AI can't open links, paste this page, [SETUP.md](SETUP.md) and [FREIGHT.md](FREIGHT.md) into the chat. No coding, GitHub account or access to an earlier conversation is needed for the guide.
+If the assistant cannot browse GitHub, open [START.md](START.md) and paste the contents. A chat-only assistant can guide you. An agent with file and desktop access can open the demo.
+
+- [Startup, live ledger design and optional local AI](START.md)
+- [Freight priorities and briefing prompt](FREIGHT.md)
+- [Outlook, reminders, drafts and failure tests](SETUP.md)
+
+For freight actions, use the Microsoft List as the completion record. To Do can hold personal reminders. Store all real data and progress notes privately outside GitHub.
 
 ## What you'll use each day
 
