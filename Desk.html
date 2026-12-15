@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'">
+<title>Freight desk · Shift ledger</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f6f1;color:#182e34;font:15px/1.45 system-ui,sans-serif}main,header>div{width:min(1180px,93%);margin:auto}header{background:#103737;color:white;padding:21px 0}header>div,.bar,.tools,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header strong{font-size:18px;letter-spacing:.3px}header span{color:#c1e4ce}h1{font-size:clamp(26px,4vw,38px);margin:0;letter-spacing:-1.4px}h2{margin:0 0 14px}.bar{margin:28px 0 18px}p{margin:4px 0;color:#536468}button,input,select{font:inherit;color:inherit;padding:10px 14px;border-radius:8px;border:1px solid #cad5d1;background:white;max-width:100%}button{cursor:pointer;font-weight:600}button:hover,button:focus-visible{outline:2px solid #428878}.primary{background:#155f50;color:white;border-color:#155f50}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.stats button{padding:16px;text-align:left;color:#52676a}.stats b{display:block;font-size:30px;color:#143939}.stats button:first-child b,.late{color:#ae352a}.selected{box-shadow:inset 0 0 0 2px #217563;background:#eef9f4}.tools{margin:22px 0 14px}.tools div{display:flex;flex-wrap:wrap;gap:8px}small,footer{font-size:13px;color:#52676a}article,.head{display:grid;grid-template-columns:1fr 1.1fr 2.5fr 1.3fr 1.2fr 1.25fr;gap:12px;align-items:center;padding:16px}article{border-bottom:1px solid #e5eae7;background:white}article:last-child{border:none}.head{background:#e1ebe6;text-transform:uppercase;letter-spacing:1px;font-size:11px;font-weight:700}section{border-radius:12px;overflow:hidden;border:1px solid #d9e1dd}article div{overflow-wrap:anywhere}article small{display:block;margin-top:3px}.tag{font-weight:650;padding:5px 9px;border-radius:6px;width:fit-content;font-size:13px}.p0{background:#ffe4de;color:#9f3023}.p1{background:#fff0c8;color:#805404}.p2{background:#e4edf7;color:#264f77}.p3,.p4{background:#e8f2eb;color:#315e46}article button{font-size:13px;padding:8px}article div:last-child{display:flex;gap:6px;flex-wrap:wrap}footer{margin:18px 0}details{margin:16px 0}summary{cursor:pointer;font-weight:600}dialog{width:min(490px,94vw);border:0;color:inherit;border-radius:16px;padding:24px}dialog::backdrop{background:#0b272a88}label{display:block;margin:12px 0;font-weight:600}label input,label select{display:block;width:100%;font-weight:400;margin-top:4px}#notice{color:#9f3023}li{overflow-wrap:anywhere;margin:6px 0}
+@media(max-width:850px){.head{display:none}article{grid-template-columns:1fr 1fr}article>div:nth-child(3){grid-column:1/-1}.stats{grid-template-columns:1fr 1fr}.stats button{padding:10px}.stats b{font-size:24px}article>div:last-child{grid-column:1/-1}}
+</style></head><body>
+<header><div><strong>▰ &nbsp; FREIGHT DESK</strong><span id="clock"></span></div></header>
+<main>
+<div class="bar"><div><h1>Shift ledger</h1><p>Practice only · Fictional loads · No connected accounts or alerts</p></div><button class="primary" id="add">＋ Add action</button></div>
+<p id="notice" role="status"></p>
+<div class="stats" id="stats"></div>
+<div class="tools"><div><button id="all">All open</button><input id="search" aria-label="Search actions" placeholder="Search load, action or owner"></div><small id="count"></small></div>
+<section aria-label="Prioritized actions"><div class="head"><span>Priority</span><span>Load</span><span>Next action</span><span>Next check</span><span>Status</span><span>Update</span></div><div id="rows"></div></section>
+<footer><span>Times use this computer’s zone. Due within 30 min moves to Urgent. Within 4 hours moves to Soon.</span><button id="reset">Reset sample data</button></footer>
+<details><summary>Recent changes</summary><ol id="log"></ol></details>
+<p><small>Keep work data out of this demo. Changes stay in this browser when storage is available. Clearing storage or moving this file can reset the demo.</small></p>
+</main>
+<dialog id="editor"><form id="form"><h2 id="title">Edit action</h2>
+<label>Load reference<input name="load" required maxlength="48" pattern=".*\S.*" placeholder="DEMO-42"></label>
+<label>Next action<input name="action" required maxlength="160" pattern=".*\S.*"></label>
+<label>Owner<input name="owner" required maxlength="48" pattern=".*\S.*" value="Me"></label>
+<label>Next check · local time<input type="datetime-local" name="due" required></label>
+<label>Minimum priority<select name="level"><option value="0">Urgent</option><option value="1">Soon</option><option value="2">Follow up</option><option value="3">Routine</option></select></label>
+<label>Status<select name="state"><option>Open</option><option>Waiting</option><option>Done</option></select></label>
+<div class="tools"><button type="button" id="cancel">Cancel</button><button class="primary">Save action</button></div></form></dialog>
+<script>
+'use strict';
+const el=id=>document.getElementById(id), key='freight.desk.practice.v1', minute=60000;
+const levels=['Urgent','Soon','Follow up','Routine','Done'];
+const sample=()=>[
+ ['18','Verify late ETA with receiving','Dispatch',-9,1,'Open'],
+ ['23','Find coverage after carrier cancellation','Me',45,0,'Open'],
+ ['18','Update customer on delivery window','Me',70,2,'Waiting'],
+ ['36','Confirm pickup appointment','Operations',175,2,'Open'],
+ ['21','Request signed proof of delivery','Me',330,2,'Waiting'],
+ ['47','Review available trucks for tomorrow','Me',1440,3,'Open']
+].map(([id,action,owner,offset,level,state])=>({load:'DEMO-'+id,action,owner,due:Date.now()+offset*minute,level,state}));
+const initial=()=>({items:sample(),history:[]});
+const priority=(r,now)=>r.state==='Done'?4:Math.min(r.level,r.due-now<=30*minute?0:r.due-now<=240*minute?1:3);
+const stamp=t=>new Date(t).toLocaleString([], {month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
+const local=t=>new Date(t-new Date(t).getTimezoneOffset()*minute).toISOString().slice(0,16);
+let data,filter='All open',editRow;
+function warn(){el('notice').textContent='Storage unavailable. Changes last only until you reload.'}
+try{data=JSON.parse(localStorage.getItem(key))}catch{warn()}
+function persist(){try{localStorage.setItem(key,JSON.stringify(data))}catch{warn()}}
+if(!data||!Array.isArray(data.items)||!Array.isArray(data.history)){data=initial();persist()}
+function node(type,text,cls=''){const n=document.createElement(type);n.textContent=text;n.className=cls;return n}
+function button(text,fn,cls){const n=node('button',text,cls);n.onclick=fn;return n}
+function record(r,verb){
+ data.history.unshift(stamp(Date.now())+' · '+verb+' · '+r.load+' · '+r.action+' · '+r.state+' · '+r.owner+' · '+stamp(r.due));
+ data.history=data.history.slice(0,100);persist();render()
+}
+function changeFilter(value){filter=value;render()}
+function render(){
+ const now=Date.now(), open=data.items.filter(r=>r.state!=='Done');
+ el('clock').textContent=stamp(now)+' · '+Intl.DateTimeFormat().resolvedOptions().timeZone;
+ const groups={'Urgent':open.filter(r=>priority(r,now)===0),'Soon':open.filter(r=>priority(r,now)===1),'Waiting':open.filter(r=>r.state==='Waiting'),'Done':data.items.filter(r=>r.state==='Done'),'All open':open};
+ el('stats').replaceChildren();
+ for(const name of ['Urgent','Soon','Waiting','Done']){
+  const b=button(name,()=>changeFilter(name),filter===name?'selected':'');b.append(node('b',groups[name].length));el('stats').append(b)
+ }
+ el('all').className=filter==='All open'?'selected':'';
+ const q=el('search').value.trim().toLowerCase();
+ const rows=groups[filter].filter(r=>[r.load,r.action,r.owner,r.state].join(' ').toLowerCase().includes(q)).sort((a,b)=>priority(a,now)-priority(b,now)||a.due-b.due);
+ el('count').textContent=rows.length+' shown · '+open.length+' open · Priority first';
+ el('rows').replaceChildren();
+ if(!rows.length)el('rows').append(node('article','No matching actions.'));
+ for(const r of rows){
+  const p=priority(r,now), row=node('article',''), task=node('div',r.action), due=node('div',stamp(r.due)), controls=node('div','');
+  task.append(node('small','Owner · '+r.owner));
+  const diff=r.due-now;
+  if(p!==4)due.append(node('small',diff<0?Math.ceil(-diff/minute)+' min overdue':diff<60*minute?'In '+Math.ceil(diff/minute)+' min':'Scheduled',diff<0?'late':''));
+  controls.append(button('Edit',()=>edit(r)),button(p===4?'Reopen':'Done',()=>{r.state=p===4?'Open':'Done';filter=p===4?'All open':filter;record(r,p===4?'Reopened':'Completed')}));
+  row.append(node('span',levels[p],'tag p'+p),node('strong',r.load),task,due,node('div',r.state),controls);el('rows').append(row)
+ }
+ el('log').replaceChildren(...data.history.map(s=>node('li',s)))
+}
+function edit(r){
+ editRow=r;el('title').textContent=r?'Edit action':'Add action';
+ const values=r||{load:'',action:'',owner:'Me',due:Date.now()+60*minute,level:2,state:'Open'};
+ for(const k of Object.keys(values))el('form').elements.namedItem(k).value=k==='due'?local(values[k]):values[k];
+ el('editor').showModal()
+}
+el('form').onsubmit=e=>{
+ e.preventDefault();const r=Object.fromEntries(new FormData(e.target));r.due=new Date(r.due).getTime();r.level=Number(r.level);
+ if(!Number.isFinite(r.due))return;
+ if(editRow)Object.assign(editRow,r);else data.items.push(r);
+ el('editor').close();filter=r.state==='Done'?'Done':'All open';el('search').value='';record(r,editRow?'Updated':'Added')
+};
+el('cancel').onclick=()=>el('editor').close();el('add').onclick=()=>edit(null);
+el('all').onclick=()=>{el('search').value='';changeFilter('All open')};el('search').oninput=render;
+el('reset').onclick=()=>{if(confirm('Replace all practice actions and history with fresh samples?')){data=initial();persist();el('all').click()}};
+render();setInterval(render,15000);
+</script></body></html>
