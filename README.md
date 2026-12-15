@@ -1,5 +1,7 @@
 # Outlook Assistant for work
 
+**Freight forwarding** · [Start with the PowerBroker and Truckstop workflow](FREIGHT.md) for shipment alerts, customer updates and shift handoffs.
+
 A setup guide for a new computer and a fresh ChatGPT or Claude account. **Nothing runs when you open this page.** You can read it without signing in to GitHub. It contains no mailbox data or credentials.
 
 ## Start here on the new computer
@@ -7,14 +9,15 @@ A setup guide for a new computer and a fresh ChatGPT or Claude account. **Nothin
 Open your employer-approved AI workspace. Copy this message into a new chat.
 
 ```text
-Help me set up my Outlook work assistant. Read both public files first.
+Help me set up my Outlook work assistant. Read all three public files first.
 https://raw.githubusercontent.com/Probnobody/Outlook-Assistant/main/README.md
 https://raw.githubusercontent.com/Probnobody/Outlook-Assistant/main/SETUP.md
+https://raw.githubusercontent.com/Probnobody/Outlook-Assistant/main/FREIGHT.md
 
-I'm new to this. Guide me one screen at a time. Start by confirming Microsoft 365 hosting, whether this is my own or a shared mailbox, and which tools my employer allows. Don't ask for my password or codes. Use fictitious examples until access is approved. Start with one test folder. I want important mail and problems brought to my attention, deadlines summarized, replies drafted for my review, and unfinished work tracked. I send all replies myself. Never send invitations. Check with me before enabling recurring access, real alerts, task writes or calendar changes. Show what actually passed and what still needs setup. Give me a short private progress note for the next session.
+I work in freight forwarding and use PowerBroker and Truckstop. Help me track each load, missed appointments, promised updates and open paperwork. Keep freight systems read-only. I'm new to this. Guide me one screen at a time. Start by confirming Microsoft 365 hosting, whether this is my own or a shared mailbox, and which tools my employer allows. Don't ask for my password or codes. Use fictitious examples until access is approved. Start with one test folder. I want important mail and problems brought to my attention, deadlines summarized, replies drafted for my review, and unfinished work tracked. I send all replies myself. Never send invitations. Check with me before enabling recurring access, real alerts, task writes or calendar changes. Show what actually passed and what still needs setup. Give me a short private progress note for the next session.
 ```
 
-If the AI can't open links, open [SETUP.md](SETUP.md) and paste its text along with this page. No coding, GitHub account or access to an earlier conversation is needed for the guide.
+If the AI can't open links, paste this page, [SETUP.md](SETUP.md) and [FREIGHT.md](FREIGHT.md) into the chat. No coding, GitHub account or access to an earlier conversation is needed for the guide.
 
 ## What you'll use each day
 
